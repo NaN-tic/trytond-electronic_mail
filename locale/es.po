@@ -312,3 +312,39 @@ msgstr "Firma"
 msgctxt "view:res.user:"
 msgid "Signature (HTML)"
 msgstr "Firma (HTML)"
+
+msgctxt "model:ir.action,name:wizard_open_attachments"
+msgid "Open Attachments"
+msgstr "Abrir adjuntos"
+
+msgctxt "model:ir.model.button,string:open_attachments_button"
+msgid "Open Attachments"
+msgstr "Abrir adjuntos"
+
+msgctxt "model:electronic.mail.open_attachments.start,string:"
+msgid "Open Attachments"
+msgstr "Abrir adjuntos"
+
+msgctxt "wizard_button:electronic.mail.open_attachments,start,end:"
+msgid "Close"
+msgstr "Cerrar"
+
+msgctxt "field:electronic.mail.open_attachments.start,mail:"
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgctxt "field:electronic.mail.open_attachments.start,attachment:"
+msgid "Attachment"
+msgstr "Adjunto"
+
+msgctxt "field:electronic.mail.open_attachments.start,filename:"
+msgid "Filename"
+msgstr "Nombre del archivo"
+
+msgctxt "field:electronic.mail.open_attachments.start,document:"
+msgid "File"
+msgstr "Archivo"
+
+msgctxt "field:electronic.mail.open_attachments.start,download:"
+msgid "File"
+msgstr "Archivo"

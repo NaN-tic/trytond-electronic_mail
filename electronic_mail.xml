@@ -103,6 +103,22 @@ The COPYRIGHT file at the top level of this repository contains the full copyrig
 
     <menuitem id="menu_mail" action="act_mail_form" parent="menu_email_management"/>
 
+    <record model="ir.model.button" id="open_attachments_button">
+      <field name="model">electronic.mail</field>
+      <field name="name">open_attachments</field>
+      <field name="string">Open Attachments</field>
+    </record>
+    <record model="ir.action.wizard" id="wizard_open_attachments">
+      <field name="name">Open Attachments</field>
+      <field name="wiz_name">electronic.mail.open_attachments</field>
+      <field name="model">electronic.mail</field>
+    </record>
+    <record model="ir.ui.view" id="open_attachments_start_form">
+      <field name="model">electronic.mail.open_attachments.start</field>
+      <field name="type">form</field>
+      <field name="name">open_attachments_start_form</field>
+    </record>
+
     <!-- Access Rule Mailbox -->
     <record model="ir.model.access" id="access_mailbox_admin">
       <field name="model">electronic.mail.mailbox</field>

@@ -54,6 +54,7 @@ The COPYRIGHT file at the top level of this repository contains the full copyrig
             <separator name="attachments"/>
             <field name="num_attach" xfill="1" xexpand="0"/>
             <field name="attachments" colspan="2" height="400"/>
+            <button name="open_attachments" colspan="2" icon="tryton-open"/>
         </group>
     </group>
     <label name="mail_file"/>

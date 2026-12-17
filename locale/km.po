@@ -362,3 +362,39 @@ msgstr "ច្បាប់ក្រុមហ៊ុនសម្រាប់ប្
 msgctxt "model:ir.rule.group,name:rule_group_electronic_mail_rule"
 msgid "Electronic Mail Company Rule"
 msgstr "ច្បាប់ក្រុមហ៊ុនសម្រាប់អ៊ីមែល"
+
+msgctxt "model:ir.action,name:wizard_open_attachments"
+msgid "Open Attachments"
+msgstr "បើកឯកសារភ្ជាប់"
+
+msgctxt "model:ir.model.button,string:open_attachments_button"
+msgid "Open Attachments"
+msgstr "បើកឯកសារភ្ជាប់"
+
+msgctxt "model:electronic.mail.open_attachments.start,string:"
+msgid "Open Attachments"
+msgstr "បើកឯកសារភ្ជាប់"
+
+msgctxt "wizard_button:electronic.mail.open_attachments,start,end:"
+msgid "Close"
+msgstr "បិទ"
+
+msgctxt "field:electronic.mail.open_attachments.start,mail:"
+msgid "Email"
+msgstr "អ៊ីមែល"
+
+msgctxt "field:electronic.mail.open_attachments.start,attachment:"
+msgid "Attachment"
+msgstr "ឯកសារភ្ជាប់"
+
+msgctxt "field:electronic.mail.open_attachments.start,filename:"
+msgid "Filename"
+msgstr "ឈ្មោះឯកសារ"
+
+msgctxt "field:electronic.mail.open_attachments.start,document:"
+msgid "File"
+msgstr "ឯកសារ"
+
+msgctxt "field:electronic.mail.open_attachments.start,download:"
+msgid "File"
+msgstr "ឯកសារ"

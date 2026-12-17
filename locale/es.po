@@ -210,6 +210,10 @@ msgctxt "model:ir.action,name:act_mail_form"
 msgid "Emails"
 msgstr "Correos electrónicos"
 
+msgctxt "model:ir.action,name:act_email_form_relate"
+msgid "Email Archives"
+msgstr "Archivos de correo electrónico"
+
 msgctxt "model:ir.action,name:act_mailbox_form"
 msgid "Mailboxes"
 msgstr "Buzones correo"

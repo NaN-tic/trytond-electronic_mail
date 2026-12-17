@@ -80,6 +80,27 @@ The COPYRIGHT file at the top level of this repository contains the full copyrig
       <field name="act_window" ref="act_mail_form"/>
     </record>
 
+    <record model="ir.action.act_window" id="act_email_form_relate">
+      <field name="name">Email Archives</field>
+      <field name="res_model">electronic.mail</field>
+      <field name="domain"
+        eval="[If(Eval('active_ids', []) == [Eval('active_id')], ('resource', '=', [Eval('active_model'), Eval('active_id')]), ('resource.id', 'in', Eval('active_ids'), Eval('active_model')))]"
+        pyson="1"/>
+    </record>
+    <record model="ir.action.act_window.view" id="act_email_form_relate_view1">
+      <field name="sequence" eval="10"/>
+      <field name="view" ref="mail_view_tree"/>
+      <field name="act_window" ref="act_email_form_relate"/>
+    </record>
+    <record model="ir.action.act_window.view" id="act_email_form_relate_view2">
+      <field name="sequence" eval="20"/>
+      <field name="view" ref="mail_view_form"/>
+      <field name="act_window" ref="act_email_form_relate"/>
+    </record>
+    <record model="ir.action.keyword" id="ir.act_email_form_relate_keyword1">
+      <field name="action" ref="act_email_form_relate"/>
+    </record>
+
     <menuitem id="menu_mail" action="act_mail_form" parent="menu_email_management"/>
 
     <!-- Access Rule Mailbox -->

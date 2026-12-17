@@ -215,6 +215,10 @@ msgctxt "model:ir.action,name:act_mail_form"
 msgid "Emails"
 msgstr "E-mailek"
 
+msgctxt "model:ir.action,name:act_email_form_relate"
+msgid "Email Archives"
+msgstr "Korábbi e-mailek"
+
 msgctxt "model:ir.action,name:act_mailbox_form"
 msgid "Mailboxes"
 msgstr "Postafiókok"

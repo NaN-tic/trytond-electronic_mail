@@ -359,3 +359,39 @@ msgstr "邮箱公司规则"
 msgctxt "model:ir.rule.group,name:rule_group_electronic_mail_rule"
 msgid "Electronic Mail Company Rule"
 msgstr "电子邮件公司规则"
+
+msgctxt "model:ir.action,name:wizard_open_attachments"
+msgid "Open Attachments"
+msgstr "打开附件"
+
+msgctxt "model:ir.model.button,string:open_attachments_button"
+msgid "Open Attachments"
+msgstr "打开附件"
+
+msgctxt "model:electronic.mail.open_attachments.start,string:"
+msgid "Open Attachments"
+msgstr "打开附件"
+
+msgctxt "wizard_button:electronic.mail.open_attachments,start,end:"
+msgid "Close"
+msgstr "关闭"
+
+msgctxt "field:electronic.mail.open_attachments.start,mail:"
+msgid "Email"
+msgstr "电子邮件"
+
+msgctxt "field:electronic.mail.open_attachments.start,attachment:"
+msgid "Attachment"
+msgstr "附件"
+
+msgctxt "field:electronic.mail.open_attachments.start,filename:"
+msgid "Filename"
+msgstr "文件名"
+
+msgctxt "field:electronic.mail.open_attachments.start,document:"
+msgid "File"
+msgstr "文件"
+
+msgctxt "field:electronic.mail.open_attachments.start,download:"
+msgid "File"
+msgstr "文件"

@@ -15,6 +15,8 @@ from sql import Null
 from trytond import backend
 from trytond.model import ModelView, ModelSQL, fields
 from trytond.pool import Pool
+from trytond.pyson import Bool, Eval
+from trytond.wizard import Button, StateView, Wizard
 from trytond.i18n import gettext
 from trytond.exceptions import UserError
 from trytond.transaction import Transaction
@@ -132,6 +134,14 @@ class ElectronicMail(ModelSQL, ModelView):
     def __setup__(cls):
         super().__setup__()
         cls._order.insert(0, ('date', 'DESC'))
+        cls._buttons['open_attachments'] = {
+            'invisible': ~Bool(Eval('num_attach')),
+            }
+
+    @classmethod
+    @ModelView.button_action('electronic_mail.wizard_open_attachments')
+    def open_attachments(cls, mails):
+        pass
 
     @classmethod
     def __register__(cls, module_name):
@@ -300,39 +310,35 @@ class ElectronicMail(ModelSQL, ModelView):
         return maintype_text
 
     @staticmethod
-    def get_attachments(msg):
+    def _attachment_parts(msg):
+        # Keep MIME order, including files with identical names.
+        for part in msg.walk():
+            if part.get_content_maintype() == 'multipart':
+                continue
+            filename = part.get_filename()
+            if not filename and part.get_content_disposition() == 'attachment':
+                ext = mimetypes.guess_extension(part.get_content_type())
+                filename = 'attachment' + (ext or '.bin')
+            if not filename:
+                continue
+            if filename.startswith('=?'):
+                filename = _decode_header(filename)
+            filename = re.split(r'[/\\]', filename)[-1]
+            filename = re.sub(r'[\x00-\x1f\x7f]', '', filename).strip()
+            if filename and filename not in {'.', '..'}:
+                yield filename, part
+
+    @classmethod
+    def get_attachments(cls, msg):
         attachments = []
         if msg:
-            counter = 1
-            for part in msg.walk():
-                if part.get_content_maintype() == 'multipart':
-                    continue
-                if part.get_filename():
-                    filename = part.get_filename()
-                    if not filename:
-                        ext = mimetypes.guess_extension(
-                            part.get_content_type())
-                        if not ext:
-                            # Use a generic bag-of-bits extension
-                            ext = '.bin'
-                        filename = 'part-%03d%s' % (counter, ext)
-                    if filename.startswith('=?'):
-                        # Filename will be in the following format:
-                        # =?utf-8?B?BASE 64 ENCODED NAME?=\n=?utf-8?Q?BASE 64 EXTENSION?=
-                        # =?Windows-1252?Q?NAME WITH EXTENSION?=
-                        # =?iso-8859-1?Q?NAME WITH EXTENSION?=
-                        filename_decoded = decode_header(filename)
-                        filename = filename_decoded[0][0].decode(filename_decoded[0][1])
-                    counter += 1
-
-                    data = part.get_payload(decode=True)
-                    content_type = part.get_content_type()
-                    if not data:
-                        continue
+            for filename, part in cls._attachment_parts(msg):
+                data = part.get_payload(decode=True)
+                if data:
                     attachments.append({
                             'filename': filename,
                             'data': data,
-                            'content_type': content_type,
+                            'content_type': part.get_content_type(),
                             })
         return attachments
 
@@ -347,7 +353,7 @@ class ElectronicMail(ModelSQL, ModelView):
             mails = cls.browse(mails)
         for mail in mails:
             if mail.mail_file:
-                result['mail_file_name'][mail.id] = '%d.txt' % mail.id
+                result['mail_file_name'][mail.id] = '%d.eml' % mail.id
                 email = message_from_bytes(mail.mail_file, policy=EMAIL_DEFAULT_POLICY)
                 body = mail.get_body(email)
                 result['body_plain'][mail.id] = body.get('body_plain')
@@ -355,9 +361,9 @@ class ElectronicMail(ModelSQL, ModelView):
                 result['body'][mail.id] = body_html
                 result['body_html'][mail.id] = utils.render_document(
                     body_html).encode('utf-8')
-                result['num_attach'][mail.id] = len(cls.get_attachments(email))
-                result['attachments'][mail.id] = '\n'.join([x['filename'] for x
-                        in cls.get_attachments(email)])
+                filenames = [name for name, _ in cls._attachment_parts(email)]
+                result['num_attach'][mail.id] = len(filenames)
+                result['attachments'][mail.id] = '\n'.join(filenames)
                 result['preview'][mail.id] = utils.render_document(body_html, email)
             else:
                 result['mail_file_name'][mail.id] = None
@@ -483,3 +489,66 @@ class ElectronicMail(ModelSQL, ModelView):
             return correct_mails
         else:
             return ", ".join(correct_mails)
+
+
+class OpenAttachmentsStart(ModelView):
+    "Open Attachments"
+    __name__ = 'electronic.mail.open_attachments.start'
+
+    mail = fields.Many2One('electronic.mail', 'Email', readonly=True)
+    attachment = fields.Selection('get_files', 'Attachment', sort=False,
+        translate=False, required=True)
+    filename = fields.Char('Filename', readonly=True)
+    document = fields.Binary('File', filename='filename', readonly=True,
+        states={'invisible': ~Bool(Eval('document'))})
+    download = fields.Binary('File', filename='filename', readonly=True,
+        states={'invisible': ~Bool(Eval('download'))})
+
+    def _parts(self):
+        if not self.mail:
+            return []
+        Mail = Pool().get('electronic.mail')
+        with Transaction().set_context({'electronic.mail.mail_file': None}):
+            values, = Mail.read([self.mail.id], ['mail_file'])
+        if not values['mail_file']:
+            return []
+        msg = message_from_bytes(
+            values['mail_file'], policy=EMAIL_DEFAULT_POLICY)
+        return list(Mail._attachment_parts(msg))
+
+    @fields.depends('mail')
+    def get_files(self):
+        return [(str(i), '%d. %s' % (i + 1, name))
+            for i, (name, _) in enumerate(self._parts())]
+
+    @fields.depends('mail', 'attachment')
+    def on_change_attachment(self):
+        self.document = self.download = self.filename = None
+        for i, (name, part) in enumerate(self._parts()):
+            if str(i) != self.attachment:
+                continue
+            self.filename = name
+            data = part.get_payload(decode=True)
+            if (part.get_content_type() == 'message/rfc822'
+                    and part.is_multipart()):
+                data = part.get_payload(0).as_bytes()
+            if name.lower().endswith(('.pdf', '.jpg', '.jpeg', '.png',
+                        '.gif', '.webp', '.txt')):
+                self.document = data
+            else:
+                self.download = data
+            break
+
+
+class OpenAttachments(Wizard):
+    "Open Attachments"
+    __name__ = 'electronic.mail.open_attachments'
+    _readonly = True
+
+    start = StateView('electronic.mail.open_attachments.start',
+        'electronic_mail.open_attachments_start_form', [
+            Button('Close', 'end', 'tryton-close', default=True),
+            ])
+
+    def default_start(self, fields):
+        return {'mail': self.record.id, 'attachment': '0'}

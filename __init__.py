@@ -14,5 +14,9 @@ def register():
         configuration.ElectronicMailConfiguration,
         configuration.ElectronicMailConfigurationCompany,
         electronic_mail.ElectronicMail,
+        electronic_mail.OpenAttachmentsStart,
         user.User,
         module='electronic_mail', type_='model')
+    Pool.register(
+        electronic_mail.OpenAttachments,
+        module='electronic_mail', type_='wizard')

@@ -314,3 +314,39 @@ msgstr "Signatura"
 msgctxt "view:res.user:"
 msgid "Signature (HTML)"
 msgstr "Signatura (HTML)"
+
+msgctxt "model:ir.action,name:wizard_open_attachments"
+msgid "Open Attachments"
+msgstr "Obre els adjunts"
+
+msgctxt "model:ir.model.button,string:open_attachments_button"
+msgid "Open Attachments"
+msgstr "Obre els adjunts"
+
+msgctxt "model:electronic.mail.open_attachments.start,string:"
+msgid "Open Attachments"
+msgstr "Obre els adjunts"
+
+msgctxt "wizard_button:electronic.mail.open_attachments,start,end:"
+msgid "Close"
+msgstr "Tanca"
+
+msgctxt "field:electronic.mail.open_attachments.start,mail:"
+msgid "Email"
+msgstr "Correu electrònic"
+
+msgctxt "field:electronic.mail.open_attachments.start,attachment:"
+msgid "Attachment"
+msgstr "Adjunt"
+
+msgctxt "field:electronic.mail.open_attachments.start,filename:"
+msgid "Filename"
+msgstr "Nom del fitxer"
+
+msgctxt "field:electronic.mail.open_attachments.start,document:"
+msgid "File"
+msgstr "Fitxer"
+
+msgctxt "field:electronic.mail.open_attachments.start,download:"
+msgid "File"
+msgstr "Fitxer"

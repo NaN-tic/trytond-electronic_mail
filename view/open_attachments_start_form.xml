@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<form col="4">
+    <label name="attachment"/>
+    <field name="attachment"/>
+    <group id="file" col="1" colspan="2">
+        <field name="document"/>
+        <field name="download"/>
+    </group>
+    <newline/>
+    <field name="document" widget="document" colspan="4" height="480"/>
+    <field name="mail" invisible="1"/>
+</form>

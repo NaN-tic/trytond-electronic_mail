@@ -363,3 +363,39 @@ msgstr "Postafiók vállalati szabálya"
 msgctxt "model:ir.rule.group,name:rule_group_electronic_mail_rule"
 msgid "Electronic Mail Company Rule"
 msgstr "E-mail vállalati szabálya"
+
+msgctxt "model:ir.action,name:wizard_open_attachments"
+msgid "Open Attachments"
+msgstr "Mellékletek megnyitása"
+
+msgctxt "model:ir.model.button,string:open_attachments_button"
+msgid "Open Attachments"
+msgstr "Mellékletek megnyitása"
+
+msgctxt "model:electronic.mail.open_attachments.start,string:"
+msgid "Open Attachments"
+msgstr "Mellékletek megnyitása"
+
+msgctxt "wizard_button:electronic.mail.open_attachments,start,end:"
+msgid "Close"
+msgstr "Bezárás"
+
+msgctxt "field:electronic.mail.open_attachments.start,mail:"
+msgid "Email"
+msgstr "E-mail"
+
+msgctxt "field:electronic.mail.open_attachments.start,attachment:"
+msgid "Attachment"
+msgstr "Melléklet"
+
+msgctxt "field:electronic.mail.open_attachments.start,filename:"
+msgid "Filename"
+msgstr "Fájlnév"
+
+msgctxt "field:electronic.mail.open_attachments.start,document:"
+msgid "File"
+msgstr "Fájl"
+
+msgctxt "field:electronic.mail.open_attachments.start,download:"
+msgid "File"
+msgstr "Fájl"

@@ -2,6 +2,7 @@
 
 import base64
 import logging
+import re
 from html import escape
 from urllib.parse import unquote
 
@@ -84,6 +85,38 @@ class EmailCSSSanitizer(CSSSanitizer):
         return tinycss2.serialize(safe)
 
 
+def render_attachments(attachments):
+    if not attachments:
+        return
+    parts = ["""<!doctype html><meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+        <style>
+        body {margin:4px; color:#243b50; font:14px/1.5 sans-serif}
+        div, summary {padding:6px; overflow-wrap:anywhere; border-bottom:1px solid #dde5ec}
+        summary {cursor:pointer; color:#235b87; background:#edf4fa}
+        pre {font:clamp(11px,2vw,14px)/1.5 monospace; margin:8px 0; tab-size:4}
+        </style>"""]
+    for attachment in attachments:
+        name = escape(attachment['filename'])
+        data = attachment['data']
+        if not name.lower().endswith(('.txt', '.csv', '.log', '.tsv')):
+            parts.append(f'<div>{name}</div>')
+            continue
+        if data.startswith((b'\xff\xfe', b'\xfe\xff')):
+            text = data.decode('utf-16', errors='replace')
+        elif b'\x00' in data:
+            parts.append(f'<div>{name}</div>')
+            continue
+        else:
+            try:
+                text = data.decode('utf-8-sig')
+            except UnicodeDecodeError:
+                text = data.decode('cp1252', errors='replace')
+        parts.append(f'<details open><summary>{name}</summary>'
+            f'<pre>{escape(text)}</pre></details>')
+    return ''.join(parts).encode('utf-8')
+
+
 def render_email(eml):
     body = eml.get_body(['html', 'plain'])
     if body is None:
@@ -95,9 +128,17 @@ def render_email(eml):
     except LookupError:
         content = payload.decode('utf-8', errors='replace')
     if body.get_content_type() == 'text/plain':
+        chunks = re.split(r'(https?://[^\s<>]{90,})', content)
+        for i, chunk in enumerate(chunks):
+            if i % 2:
+                chunks[i] = ('<label class="long-url"><input type="checkbox">'
+                    f'<span>{escape(chunk[:45])}…</span>'
+                    f'<span>{escape(chunk)}</span></label>')
+            else:
+                chunks[i] = bleach.linkify(escape(chunk), parse_email=True)
         return ('<div class="mail-body"><pre style="white-space:pre-wrap;'
             'overflow-wrap:anywhere;font-family:inherit">%s</pre></div>'
-            % bleach.linkify(escape(content), parse_email=True))
+            % ''.join(chunks))
     if not content.strip():
         return ''
 
@@ -176,6 +217,8 @@ def render_email(eml):
                 image.set('src', images[cid])
             else:
                 image.attrib.pop('src', None)
+        else:
+            image.attrib.pop('src', None)
         style = image.get('style', '').rstrip(';')
         image.set('style', style + ';max-width:100% !important;'
             'height:auto !important')
@@ -197,6 +240,8 @@ def render_document(body, headers=None):
         envelope = '<header><h1>%s</h1>%s</header>' % (subject, ''.join(lines))
     return '''<!DOCTYPE html>
 <html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body { margin: 12px; font: 14px/1.4 sans-serif; color: #222; background: white; }
@@ -205,5 +250,12 @@ body > header { padding-bottom: 12px; margin-bottom: 16px;
 body > header h1 { font-size: 20px; margin: 0 0 8px; }
 .mail-body { display: flow-root; max-width: 100%%; overflow-x: auto;
     overflow-wrap: break-word; }
-.mail-body table { max-width: 100%%; }
+.mail-body table { max-width: 100%%; border-collapse: collapse; }
+.mail-body td, .mail-body th { border: 1px solid #b9c6d0; padding: 4px 6px; }
+.mail-body pre { line-height: 1.55; }
+.long-url {color:#235b87; cursor:pointer; text-decoration:underline}
+.long-url input {position:absolute; opacity:0}
+.long-url:focus-within {outline:1px solid}
+.long-url input:checked + span,
+.long-url input:not(:checked) + span + span {display:none}
 </style></head><body>%s%s</body></html>''' % (envelope, body)

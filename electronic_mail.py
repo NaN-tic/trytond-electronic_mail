@@ -110,6 +110,8 @@ class ElectronicMail(ModelSQL, ModelView):
     num_attach = fields.Function(fields.Integer('Number of attachments'),
         'get_mail')
     attachments = fields.Function(fields.Text('Attachments'), 'get_mail')
+    attachment_preview = fields.Function(fields.Binary('Attachments',
+        filename='body_html_filename'), 'get_mail')
     message_id = fields.Char('Message-ID', help='Unique Message Identifier')
     in_reply_to = fields.Char('In-Reply-To')
     mail_file = fields.Binary('Mail File', file_id='mail_file_id',
@@ -340,7 +342,7 @@ class ElectronicMail(ModelSQL, ModelView):
     def get_mail(cls, mails, names):
         result = {}
         for fname in ['body', 'body_plain', 'body_html', 'num_attach',
-                'mail_file_name', 'attachments', 'preview']:
+                'mail_file_name', 'attachments', 'attachment_preview', 'preview']:
             result[fname] = {}
         with Transaction().set_context({'electronic.mail.mail_file': None}):
             # Ensure that mail_file returns a binary and not its size
@@ -355,9 +357,13 @@ class ElectronicMail(ModelSQL, ModelView):
                 result['body'][mail.id] = body_html
                 result['body_html'][mail.id] = utils.render_document(
                     body_html).encode('utf-8')
-                result['num_attach'][mail.id] = len(cls.get_attachments(email))
-                result['attachments'][mail.id] = '\n'.join([x['filename'] for x
-                        in cls.get_attachments(email)])
+                attachments = cls.get_attachments(email)
+                result['num_attach'][mail.id] = len(attachments)
+                result['attachments'][mail.id] = '\n'.join(
+                    x['filename'] for x in attachments)
+                if 'attachment_preview' in names:
+                    result['attachment_preview'][mail.id] = utils.render_attachments(
+                        attachments)
                 result['preview'][mail.id] = utils.render_document(body_html, email)
             else:
                 result['mail_file_name'][mail.id] = None
@@ -366,8 +372,10 @@ class ElectronicMail(ModelSQL, ModelView):
                 result['body_html'][mail.id] = None
                 result['num_attach'][mail.id] = None
                 result['attachments'][mail.id] = None
+                result['attachment_preview'][mail.id] = None
                 result['preview'][mail.id] = None
-        for fname in ['body_plain', 'body_html', 'num_attach', 'preview']:
+        for fname in ['body_plain', 'body_html', 'num_attach', 'preview',
+                'attachment_preview']:
             if fname not in names:
                 del result[fname]
         return result

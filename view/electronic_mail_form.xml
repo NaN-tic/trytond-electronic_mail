@@ -41,19 +41,16 @@ The COPYRIGHT file at the top level of this repository contains the full copyrig
     <group id="content" col="6" colspan="4">
         <notebook colspan="4">
             <page name="body">
-                <field name="body" widget="richtext" toolbar="0" colspan="4" height="400"/>
+                <field name="body_html" widget="document" toolbar="0" colspan="4" height="400"/>
             </page>
             <page name="body_plain">
                 <field name="body_plain" colspan="4" height="400"/>
-            </page>
-            <page name="body_html">
-                <field name="body_html" widget="document" toolbar="0" height="400" colspan="4"/>
             </page>
         </notebook>
         <group id="attachments" col="2" colspan="2">
             <separator name="attachments"/>
             <field name="num_attach" xfill="1" xexpand="0"/>
-            <field name="attachments" colspan="2" height="400"/>
+            <field name="attachment_preview" widget="document" toolbar="0" colspan="2" height="400"/>
         </group>
     </group>
     <label name="mail_file"/>

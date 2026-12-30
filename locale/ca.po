@@ -228,8 +228,8 @@ msgid ""
 "This mailbox has already a menu.\n"
 "Please, refresh the menu to see it."
 msgstr ""
-"Aquesta bústia ja disposa d’un menú.\\n Si us plau, actualitzeu el menú per "
-"veure-ho."
+"Aquesta bústia ja té un menú.\n"
+"Actualitzeu el menú per veure’l."
 
 msgctxt "model:ir.message,text:not_company"
 msgid ""
@@ -310,3 +310,55 @@ msgstr "Signatura"
 msgctxt "view:res.user:"
 msgid "Signature (HTML)"
 msgstr "Signatura (HTML)"
+
+msgctxt "field:electronic.mail,attachment_preview:"
+msgid "Attachments"
+msgstr "Adjunts"
+
+msgctxt "field:electronic.mail,body_html_filename:"
+msgid "Body HTML File Name"
+msgstr "Nom del fitxer del cos HTML"
+
+msgctxt "field:electronic.mail,mail_file_id:"
+msgid "Mail File ID"
+msgstr "Identificador del fitxer de correu"
+
+msgctxt "field:electronic.mail,parent:"
+msgid "Parent"
+msgstr "Pare"
+
+msgctxt "field:electronic.mail,preview:"
+msgid "Preview"
+msgstr "Previsualitza"
+
+msgctxt "field:electronic.mail,reference:"
+msgid "References"
+msgstr "Referències"
+
+msgctxt "field:electronic.mail.mailbox,company:"
+msgid "Company"
+msgstr "Empresa"
+
+msgctxt "model:electronic.mail,string:"
+msgid "Electronic Mail"
+msgstr "E-mail"
+
+msgctxt "model:electronic.mail.configuration,string:"
+msgid "Electronic Mail Configuration"
+msgstr "Configuració del correu electrònic"
+
+msgctxt "model:electronic.mail.configuration.company,string:"
+msgid "Electronic Mail Configuration Company"
+msgstr "Configuració del correu electrònic per empresa"
+
+msgctxt "model:electronic.mail.mailbox,string:"
+msgid "Electronic Mail Mailbox"
+msgstr "Bústia de correu"
+
+msgctxt "model:ir.rule.group,name:rule_group_electronic_mail_rule"
+msgid "Electronic Mail Company Rule"
+msgstr "Regla de correu electrònic per empresa"
+
+msgctxt "model:ir.rule.group,name:rule_group_mailbox_rule"
+msgid "Mailbox Company Rule"
+msgstr "Regla de bústies per empresa"

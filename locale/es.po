@@ -227,7 +227,8 @@ msgid ""
 "This mailbox has already a menu.\n"
 "Please, refresh the menu to see it."
 msgstr ""
-"Este buzón ya tiene un menú.\\n Por favor, actualice el menú para verlo."
+"Este buzón ya tiene un menú.\n"
+"Actualice el menú para verlo."
 
 msgctxt "model:ir.message,text:not_company"
 msgid ""
@@ -308,3 +309,55 @@ msgstr "Firma"
 msgctxt "view:res.user:"
 msgid "Signature (HTML)"
 msgstr "Firma (HTML)"
+
+msgctxt "field:electronic.mail,attachment_preview:"
+msgid "Attachments"
+msgstr "Adjuntos"
+
+msgctxt "field:electronic.mail,body_html_filename:"
+msgid "Body HTML File Name"
+msgstr "Nombre del archivo del cuerpo HTML"
+
+msgctxt "field:electronic.mail,mail_file_id:"
+msgid "Mail File ID"
+msgstr "Identificador del archivo de correo"
+
+msgctxt "field:electronic.mail,parent:"
+msgid "Parent"
+msgstr "Padre"
+
+msgctxt "field:electronic.mail,preview:"
+msgid "Preview"
+msgstr "Previsualizar"
+
+msgctxt "field:electronic.mail,reference:"
+msgid "References"
+msgstr "Referencias"
+
+msgctxt "field:electronic.mail.mailbox,company:"
+msgid "Company"
+msgstr "Empresa"
+
+msgctxt "model:electronic.mail,string:"
+msgid "Electronic Mail"
+msgstr "E-mail"
+
+msgctxt "model:electronic.mail.configuration,string:"
+msgid "Electronic Mail Configuration"
+msgstr "Configuración del correo electrónico"
+
+msgctxt "model:electronic.mail.configuration.company,string:"
+msgid "Electronic Mail Configuration Company"
+msgstr "Configuración del correo electrónico por empresa"
+
+msgctxt "model:electronic.mail.mailbox,string:"
+msgid "Electronic Mail Mailbox"
+msgstr "Buzón de correo"
+
+msgctxt "model:ir.rule.group,name:rule_group_electronic_mail_rule"
+msgid "Electronic Mail Company Rule"
+msgstr "Regla de correo electrónico por empresa"
+
+msgctxt "model:ir.rule.group,name:rule_group_mailbox_rule"
+msgid "Mailbox Company Rule"
+msgstr "Regla de buzones por empresa"

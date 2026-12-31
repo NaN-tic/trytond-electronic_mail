@@ -91,10 +91,16 @@ def render_attachments(attachments):
     parts = ["""<!doctype html><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
         <style>
+        :root {color-scheme:light dark}
         body {margin:4px; color:#243b50; font:14px/1.5 sans-serif}
         div, summary {padding:6px; overflow-wrap:anywhere; border-bottom:1px solid #dde5ec}
         summary {cursor:pointer; color:#235b87; background:#edf4fa}
         pre {font:clamp(11px,2vw,14px)/1.5 monospace; margin:8px 0; tab-size:4}
+        @media (prefers-color-scheme:dark) {
+            body {color:#e8f1ee; background:#202020}
+            div, summary {border-color:#555}
+            summary {color:#80bff2; background:#2d2d2d}
+        }
         </style>"""]
     for attachment in attachments:
         name = escape(attachment['filename'])
@@ -136,7 +142,7 @@ def render_email(eml):
                     f'<span>{escape(chunk)}</span></label>')
             else:
                 chunks[i] = bleach.linkify(escape(chunk), parse_email=True)
-        return ('<div class="mail-body"><pre style="white-space:pre-wrap;'
+        return ('<div class="mail-body" data-plain><pre style="white-space:pre-wrap;'
             'overflow-wrap:anywhere;font-family:inherit">%s</pre></div>'
             % ''.join(chunks))
     if not content.strip():
@@ -258,4 +264,14 @@ body > header h1 { font-size: 20px; margin: 0 0 8px; }
 .long-url:focus-within {outline:1px solid}
 .long-url input:checked + span,
 .long-url input:not(:checked) + span + span {display:none}
+@media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; }
+    body { color: #e8f1ee; background: #202020; }
+    body > header { border-color: #555; }
+    .long-url { color: #80bff2; }
+    /* Preserve the original contrast of styled HTML messages. */
+    .mail-body:not([data-plain]) {
+        color-scheme: only light; color: #222; background: white;
+    }
+}
 </style></head><body>%s%s</body></html>''' % (envelope, body)
